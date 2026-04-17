@@ -62,19 +62,23 @@ def list_tasks(option):
     # NOTE - a prettier format is needed
 
     if option == "all":
-        print(tasks)
+        for t in tasks:
+            print(f"id: {t["id"]}  |  {t["description"]}  |  status: {t["status"]}")
+
+        # Get all info
+        # print(tasks)
     elif option == "done":
-        return
-        # TODO
+        for t in tasks:
+            if t["status"] == "done":
+               print(f"id: {t["id"]} | description: {t["description"]} | status: {t["status"]}")
     elif option == "in-progress":
-        return
-        # TODO
+         for t in tasks:
+            if t["status"] == "in-progress":
+               print(f"id: {t["id"]} | description: {t["description"]} | status: {t["status"]}")
     elif option == "todo":
-        return
-        # TODO
-
-    return
-
+          for t in tasks:
+            if t["status"] == "todo":
+               print(f"id: {t["id"]} | description: {t["description"]} | status: {t["status"]}")
 
 def menu():
     # Check if input is supplied
