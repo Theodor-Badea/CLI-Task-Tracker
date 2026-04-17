@@ -83,22 +83,22 @@ def mark_task(new_status, target_id):
 def list_tasks(option):
     if option == "all":
         for t in tasks:
-            print(f"id: {t["id"]}  |  {t["description"]}  |  status: {t["status"]}")
+            print(f"id: {t['id']}  |  {t['description']}  |  status: {t['status']}")
 
         # Get all info
         # print(tasks)
     elif option == "done":
         for t in tasks:
             if t["status"] == "done":
-               print(f"id: {t["id"]} | description: {t["description"]} | status: {t["status"]}")
+               print(f"id: {t['id']} | description: {t['description']} | status: {t['status']}")
     elif option == "in-progress":
          for t in tasks:
             if t["status"] == "in-progress":
-               print(f"id: {t["id"]} | description: {t["description"]} | status: {t["status"]}")
+               print(f"id: {t['id']} | description: {t['description']} | status: {t['status']}")
     elif option == "todo":
           for t in tasks:
             if t["status"] == "todo":
-               print(f"id: {t["id"]} | description: {t["description"]} | status: {t["status"]}")
+               print(f"id: {t['id']} | description: {t['description']} | status: {t['status']}")
 
 def menu():
     # Check if input is supplied
@@ -120,7 +120,11 @@ def menu():
             return
 
         update_task(sys.argv[2],sys.argv[3]) 
-    elif sys.argv[1] == "delete":
+    elif sys.argv[1] == "delete": 
+        if len(sys.argv) < 3:
+            print("Task id not specified")
+            return
+        
         delete_task(sys.argv[2])
     
     elif sys.argv[1] == "mark-done":
