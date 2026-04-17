@@ -100,6 +100,16 @@ def list_tasks(option):
             if t["status"] == "todo":
                print(f"id: {t['id']} | description: {t['description']} | status: {t['status']}")
 
+def help():
+    print("""
+task-cli add <desc>
+task-cli update <id> <desc>
+task-cli delete <id>
+task-cli mark-done <id>
+task-cli mark-in-progress <id>
+task-cli list [all|done|todo|in-progress]
+""")
+
 def menu():
     # Check if input is supplied
     if len(sys.argv) < 2:
@@ -109,7 +119,7 @@ def menu():
     # Check option selected
     if sys.argv[1] == "add":
         if len(sys.argv) < 3:
-            print("Task id not specified")
+            print("Task description not specified")
             return
         
         add_task(sys.argv[2]) 
@@ -146,6 +156,8 @@ def menu():
             list_tasks(sys.argv[2])
         else:
             list_tasks("all")
+    elif sys.argv[1] in ["help", "--help", "-h"]:
+        help()
     else:
         print("Option not available\n")
 
