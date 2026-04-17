@@ -19,6 +19,11 @@ else:
     with open(file,"r") as f:
         tasks = json.load(f)
 
+def update_file():
+   # Write into json file
+    with open(file, "w") as f:
+        json.dump(tasks, f, indent=2)
+
 def get_next_id():
     if not tasks:
         return 1
@@ -41,26 +46,41 @@ def add_task(description):
     # Add the new task
     tasks.append(new_task)
 
-    # Write into json file
-    with open(file, "w") as f:
-        json.dump(tasks, f, indent=2)
+    print(f"Task added successfully (ID: {id})")
 
-def update_task(id, description):
-    return
-    # TODO
+    update_file()
 
-def delete_task(id):
-    return
-    # TODO
+def update_task(target_id, description):
+    target_id = int(target_id)
 
-def mark_task(new_status, id):
-    return
-    # either as in progress or done
-    # TODO
+    for t in tasks:
+        if t["id"] == target_id:
+            t["description"] = description
+            t["updatedAt"] = datetime.datetime.now().isoformat()
+
+    update_file()
+
+def delete_task(target_id):
+    target_id = int(target_id)
+
+    for i,t in enumerate(tasks):
+        if t["id"] == target_id:
+            tasks.pop(i)
+            break
+
+    update_file()
+
+def mark_task(new_status, target_id):
+    target_id = int(target_id)
+
+    for t in tasks:
+        if t["id"] == target_id:
+            t["status"] = new_status
+            t["updatedAt"] = datetime.datetime.now().isoformat()
+
+    update_file()
 
 def list_tasks(option):
-    # NOTE - a prettier format is needed
-
     if option == "all":
         for t in tasks:
             print(f"id: {t["id"]}  |  {t["description"]}  |  status: {t["status"]}")
@@ -92,14 +112,14 @@ def menu():
             print("Task id not specified")
             return
         
-        add_task(sys.argv[2]) # NOTE - check if it takes the entire string
+        add_task(sys.argv[2]) 
     
     elif sys.argv[1] == "update":
         if len(sys.argv) < 3:
             print("Task id not specified")
             return
 
-        update_task(sys.argv[2],sys.argv[3]) # NOTE - check description is taken 
+        update_task(sys.argv[2],sys.argv[3]) 
     elif sys.argv[1] == "delete":
         delete_task(sys.argv[2])
     
@@ -108,14 +128,14 @@ def menu():
             print("Task id not specified")
             return
 
-        mark_task("done",sys.argv[2]) # NOTE
+        mark_task("done",sys.argv[2]) 
     
     elif sys.argv[1] == "mark-in-progress":
         if len(sys.argv) < 3:
             print("Task id not specified")
             return
         
-        mark_task("in-progress",sys.argv[2]) # NOTE
+        mark_task("in-progress",sys.argv[2]) 
     
     elif sys.argv[1] == "list":
         if len(sys.argv) > 2:
@@ -124,7 +144,5 @@ def menu():
             list_tasks("all")
     else:
         print("Option not available\n")
-
-    # TODO
 
 menu()
